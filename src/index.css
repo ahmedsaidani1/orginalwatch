@@ -1,0 +1,95 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  .luxury-gradient {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+  }
+  
+  .gold-gradient {
+    background: linear-gradient(135deg, #C5A253 0%, #E6C875 50%, #C5A253 100%);
+  }
+  
+  .btn-luxury {
+    @apply bg-gradient-to-r from-yellow-600 to-yellow-500 text-black font-semibold px-6 sm:px-8 py-2.5 sm:py-3 rounded-none transition-all duration-300 hover:from-yellow-500 hover:to-yellow-400 hover:shadow-lg hover:shadow-yellow-500/25 transform hover:-translate-y-0.5;
+  }
+  
+  .card-luxury {
+    @apply bg-gray-900 border border-gray-800 rounded-none transition-all duration-500 hover:border-yellow-500/50 hover:shadow-xl hover:shadow-yellow-500/10;
+  }
+  
+  .text-gold {
+    @apply text-yellow-500;
+  }
+  
+  .border-gold {
+    @apply border-yellow-500;
+  }
+  
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  .slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.luxury-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.luxury-scroll::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.luxury-scroll::-webkit-scrollbar-thumb {
+  background: #C5A253;
+  border-radius: 3px;
+}
+
+.luxury-scroll::-webkit-scrollbar-thumb:hover {
+  background: #E6C875;
+}
